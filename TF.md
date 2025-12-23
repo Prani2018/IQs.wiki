@@ -4,7 +4,7 @@ Terraform is an open-source Infrastructure as Code (IaC) tool created by HashiCo
 Unlike Ansible (which is procedural/imperative and focuses on configuration management), Terraform is declarative and focuses on infrastructure provisioning.
 Unlike CloudFormation (AWS-specific and JSON/YAML-based), Terraform is cloud-agnostic, supports multiple providers (AWS, Azure, GCP, etc.), and uses a consistent workflow across clouds.
 
-How do you design and deploy infrastructure using Terraform?
+**How do you design and deploy infrastructure using Terraform?**
 In a production environment, designing and deploying infrastructure with Terraform follows a structured, best-practice approach focused on reusability, security, collaboration, and reliability. Here's how I approach it step-by-step:
 1. Design Phase: Planning and Structuring
 
