@@ -47,31 +47,31 @@ This approach ensures infrastructure is version-controlled, auditable, and scala
 
 ## ****Explain the Terraform workflow (init, plan, apply, destroy).****
 
-terraform init: Initializes the working directory, downloads required providers and modules, and sets up the backend.
-terraform plan: Creates an execution plan by comparing the current state with the desired configuration and shows what changes will be made (create/update/delete).
-terraform apply: Applies the changes from the plan to reach the desired state (prompts for confirmation unless --auto-approve is used).
-terraform destroy: Destroys all managed infrastructure to tear down resources.
+**terraform init:** Initializes the working directory, downloads required providers and modules, and sets up the backend.
+**terraform plan:** Creates an execution plan by comparing the current state with the desired configuration and shows what changes will be made (create/update/delete).
+**terraform apply:** Applies the changes from the plan to reach the desired state (prompts for confirmation unless --auto-approve is used).
+**terraform destroy:** Destroys all managed infrastructure to tear down resources.
 
 ## ******What is the purpose of the Terraform state file (terraform.tfstate), and why is it important?******
 The state file stores the mapping of real-world resources to your configuration, including metadata and dependencies.
 It is crucial because Terraform uses it to determine what resources exist, track changes, and manage dependencies. Without it, Terraform cannot know the current infrastructure state and may create duplicates or fail to update correctly.
 
-******What are providers in Terraform, and how do you configure them?******
+## ******What are providers in Terraform, and how do you configure them?******
 Providers are plugins that interact with APIs of cloud platforms or services (e.g., aws, azure, google).
 They are configured in a provider block or via required_providers in the terraform block, specifying version constraints and authentication details (e.g., region, access keys, or using environment variables/role-based auth).
 
-**What are modules in Terraform, and why should you use them?**
+## **What are modules in Terraform, and why should you use them?**
 Modules are reusable, self-contained packages of Terraform configurations.
 You use them for code reusability, organization, abstraction, and consistency across environments/projects (e.g., a VPC module used in dev and prod). Root modules call child modules via module blocks.
 
-**How do you manage sensitive data (like secrets) in Terraform configurations?**
+## **How do you manage sensitive data (like secrets) in Terraform configurations?**
 Avoid hardcoding secrets. Best practices:
 Use variables with sensitive = true.
 Store secrets in external tools like HashiCorp Vault, AWS Secrets Manager, or environment variables.
 Use Terraform Cloud/Enterprise sensitive variables or data sources (e.g., data "aws_secretsmanager_secret_version").
 Never commit secrets to version control.
 
-****What is a backend in Terraform, and why would you use a remote backend (e.g., S3)?****
+## ****What is a backend in Terraform, and why would you use a remote backend (e.g., S3)?****
 A backend defines where Terraform stores the state file. The default is local.
 Remote backends (e.g., S3 + DynamoDB for locking) enable team collaboration, state locking (to prevent concurrent applies), encryption, and versioning. They avoid state conflicts in team environments.
 Explain the difference between terraform plan and terraform apply.terraform plan generates and displays a preview of changes without modifying infrastructure (dry run).
