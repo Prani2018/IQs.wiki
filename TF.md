@@ -1,4 +1,5 @@
 **What is Terraform, and how does it differ from other IaC tools like Ansible or CloudFormation?**
+
 Terraform is an open-source Infrastructure as Code (IaC) tool created by HashiCorp that allows you to define, provision, and manage infrastructure using declarative configuration files (HCL).
 Unlike Ansible (which is procedural/imperative and focuses on configuration management), Terraform is declarative and focuses on infrastructure provisioning.
 Unlike CloudFormation (AWS-specific and JSON/YAML-based), Terraform is cloud-agnostic, supports multiple providers (AWS, Azure, GCP, etc.), and uses a consistent workflow across clouds.
