@@ -120,23 +120,23 @@ Use remote backends with locking.
 Integrate policy checks (OPA/Sentinel), security scans, and cost estimation (Infracost).
 Promote state across environments via tools like Terragrunt or separate pipelines.
 
-**Describe infrastructure drift: how to detect it, prevent it, and remediate it.**
+## **Describe infrastructure drift: how to detect it, prevent it, and remediate it.**
 Drift occurs when real infrastructure diverges from Terraform state/config.
 Detect: terraform plan (shows differences), terraform refresh (updates state without applying), or scheduled drift-detection jobs.
 Prevent: Immutable infrastructure, tight change controls, avoid manual console changes.
 Remediate: Run terraform apply to reconcile, or terraform refresh + manual fixes for out-of-band changes. Use -refresh-only mode (Terraform 1.1+) to update state safely.
 
-**When and why should you use provisioners in Terraform? What are the drawbacks?**
+## **When and why should you use provisioners in Terraform? What are the drawbacks?**
 Use provisioners only as a last resort (e.g., bootstrap actions not natively supported, like running setup scripts on EC2). Prefer native resources or external tools (Ansible, Packer).
 Drawbacks: They run on every apply (unless when = destroy), are not idempotent by default, fail silently on connection issues, and make configs less declarative/pure.
-**How do you structure Terraform code for large, monorepo-based organizations (e.g., module composition, remote modules)?**
+## **How do you structure Terraform code for large, monorepo-based organizations (e.g., module composition, remote modules)?**
 Typical structure:
 /modules: Reusable child modules (VPC, EKS, etc.).
 /environments: Root modules per env/account (dev, prod) calling modules with variables.
 /live: Alternative with Terragrunt for DRY backend/variable management.
 Use versioned remote modules (Git, Terraform Registry) for sharing across teams. Enforce semantic versioning, linting (tflint), and documentation (terraform-docs).
 
-**Explain the use of terraform apply -replace and how it differs from the deprecated taint command.-replace forces recreation of a specific resource without affecting others (Terraform 1.1+).**
+## **Explain the use of terraform apply -replace and how it differs from the deprecated taint command.-replace forces recreation of a specific resource without affecting others (Terraform 1.1+).**
 Unlike deprecated taint (removed in 1.3), -replace is planned upfront, safer (shows exact impact in plan), and doesn't mark resources permanently. Use for corrupted resources or provider bugs.
 **What is Policy as Code in Terraform (e.g., using OPA/Sentinel or tools like Checkov), and how would you enforce it?**
 Policy as Code enforces compliance/security rules on Terraform configs/plans.
@@ -152,19 +152,19 @@ Import one-by-one or in batches using terraform import (test in non-prod).
 Run terraform plan to verify no changes needed.
 Avoid downtime: Import read-only first, then manage mutable resources carefully. Use -lock=false if needed, but coordinate to avoid conflicts.
 
-**How do you handle zero-downtime deployments or blue-green strategies with Terraform-managed resources?**
+## **How do you handle zero-downtime deployments or blue-green strategies with Terraform-managed resources?**
 Terraform isn't ideal for application deployments—use it for infrastructure.
 For infra: Create new resources (blue), shift traffic (Route53/ALB), then destroy old (green). Use lifecycle create_before_destroy.
 For immutable infra (EKS nodes, ASGs): Use rolling updates via launch templates/configs. Combine with Helm/Kubectl/ArgoCD for app layers.
-What are the challenges of using Terraform for multi-cloud or hybrid-cloud setups, and how do you mitigate them?
+## What are the challenges of using Terraform for multi-cloud or hybrid-cloud setups, and how do you mitigate them?
 Challenges: Provider inconsistencies, different resource naming, state management across clouds, credential handling.
 Mitigate: Abstract with modules, use separate states/backends per cloud, conditionals (count, for_each with providers), alias providers. Tools like Terragrunt help with multi-backend configs.
-Explain advanced state management techniques, such as partial backends, state migration, or using Terraform Cloud/Enterprise features.
+## Explain advanced state management techniques, such as partial backends, state migration, or using Terraform Cloud/Enterprise features.
 Partial backends: Configure subsets of state in different backends (rare, complex).
 State migration: terraform state mv between modules, or backend block migration with terraform init -migrate-state.
 Terraform Cloud/Enterprise: Remote execution, secure variable storage, run triggers, policy enforcement, VCS-driven workflows.
 
-**How do you perform targeted operations in Terraform (e.g., using -target), and when is it appropriate vs. risky?-target applies changes only to specified resources and dependencies.**
+## **How do you perform targeted operations in Terraform (e.g., using -target), and when is it appropriate vs. risky?-target applies changes only to specified resources and dependencies.**
 Appropriate: Emergency fixes, testing modules.
 Risky: Can create inconsistencies or orphaned resources if dependencies ignored. Avoid in normal operations; prefer modular designs.
 Describe a time you've debugged a complex Terraform failure (e.g., cyclic dependencies, provider issues, or intermittent errors). What tools/logs did you use?
@@ -174,7 +174,7 @@ terraform graph | dot -Tsvg > graph.svg to visualize dependency graph.
 Provider-specific logs (e.g., AWS SDK).
 Isolated modules, explicit depends_on. Resolved by refactoring to use data sources instead of direct references.
 
-**What is a Terraform Data Block?**
+## **What is a Terraform Data Block?**
 A data block in Terraform (often called a data source) allows you to fetch/read existing data from external sources—such as cloud providers, APIs, or other Terraform states—without creating or managing any new resources. It's purely for querying and importing information into your configuration.
 Key Characteristics
 
@@ -211,7 +211,8 @@ resource "aws_instance" "example" {
 
 }
 
-**How do you update an EC2 Instance's AMI ID without downtime in Terraform?**
+## **How do you update an EC2 Instance's AMI ID without downtime in Terraform?**
+
 Directly updating the ami attribute on an aws_instance resource forces replacement (destroy old instance, create new one), causing downtime. This is because AWS does not support in-place AMI changes on running EC2 instances.
 To achieve zero-downtime AMI updates in Terraform, the standard production best practice is to use an Auto Scaling Group (ASG) with a Launch Template (preferred over deprecated Launch Configurations). This enables rolling updates via Instance Refresh.
 Recommended Approach: ASG + Launch Template + Instance Refresh
@@ -253,7 +254,7 @@ Terminates old instances.
 
 Result: Zero downtime if min_healthy_percentage is set appropriately and behind a load balancer.
 
-**What Are the Different Modules in Terraform?**
+## **What Are the Different Modules in Terraform?**
 Terraform modules are self-contained packages of Terraform configurations (.tf files) that group related resources together for reusability, abstraction, and organization. Every Terraform configuration has at least one module.
 Here are the main types of Terraform modules (as of late 2025, based on HashiCorp documentation):
 
