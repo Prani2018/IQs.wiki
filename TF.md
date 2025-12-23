@@ -74,18 +74,21 @@ Never commit secrets to version control.
 ## ****What is a backend in Terraform, and why would you use a remote backend (e.g., S3)?****
 A backend defines where Terraform stores the state file. The default is local.
 Remote backends (e.g., S3 + DynamoDB for locking) enable team collaboration, state locking (to prevent concurrent applies), encryption, and versioning. They avoid state conflicts in team environments.
-Explain the difference between terraform plan and terraform apply.terraform plan generates and displays a preview of changes without modifying infrastructure (dry run).
+
+## Explain the difference between terraform plan and terraform apply? 
+
+Terraform plan generates and displays a preview of changes without modifying infrastructure (dry run).
 terraform apply executes those changes to make the infrastructure match the configuration. Apply often includes an auto-run of plan unless --refresh-only or similar flags are used.
 
-****How does Terraform handle resource dependencies?****
+## ****How does Terraform handle resource dependencies?****
 Terraform builds a dependency graph from explicit dependencies (using depends_on) and implicit ones (via variable references).
 It creates/updates resources in the correct order and parallelizes independent resources for efficiency.
 
-**What are workspaces in Terraform, and when would you use them?**
+## **What are workspaces in Terraform, and when would you use them?**
 Workspaces allow multiple separate state files within the same configuration directory (e.g., dev, staging, prod).
 Use them to manage similar environments with minor differences (via variables like terraform.workspace). For completely different infrastructures, separate directories or modules are preferred.
 
-**How do you handle Terraform state corruption or accidental deletion in a production environment?**
+## **How do you handle Terraform state corruption or accidental deletion in a production environment?**
 First, prevent it: Use remote backends with versioning (e.g., S3 + versioning) and state locking (DynamoDB). Enable encryption and access controls (IAM policies).
 If corruption/deletion occurs:
 Restore from the latest versioned backup in the backend.
@@ -93,14 +96,14 @@ If no backup, use terraform refresh on a fresh init to rebuild state from real i
 Worst case: Manually reconstruct state using terraform import for critical resources, or use tools like terraform state mv/rm cautiously.
 Always test recovery in non-prod first and document DR procedures.
 
-**Explain how to manage multi-environment deployments (dev, staging, prod) effectively. When would you prefer separate directories over workspaces?**
+## **Explain how to manage multi-environment deployments (dev, staging, prod) effectively. When would you prefer separate directories over workspaces?**
 Common approaches:
 Workspaces: Good for nearly identical environments differing only in variables (e.g., instance sizes).
 Separate directories/repos: Preferred for environments with structural differences (different modules, providers, or compliance requirements).
 Tools like Terragrunt: Wrap Terraform to manage multiple environments with DRY configs.
 Prefer separate directories over workspaces when: environments diverge significantly, need different backend configs, stricter access controls, or to avoid workspace selector mistakes in production.
 
-**What are best practices for managing secrets and sensitive data in large-scale Terraform projects?**
+## **What are best practices for managing secrets and sensitive data in large-scale Terraform projects?**
 Never hardcode secrets.
 Mark variables as sensitive = true.
 Inject via external sources: HashiCorp Vault, AWS Secrets Manager/Azure Key Vault/GCP Secret Manager (using data sources or providers).
@@ -108,7 +111,7 @@ Use Terraform Cloud/Enterprise sensitive variables or remote execution.
 For CI/CD: Pass via encrypted environment variables or OIDC.
 Scan with tools like Checkov/tfsec. Avoid outputting secrets in logs/plans.
 
-How do you integrate Terraform into a CI/CD pipeline for safe, automated deployments?
+## How do you integrate Terraform into a CI/CD pipeline for safe, automated deployments?
 Use tools like GitHub Actions, GitLab CI, Jenkins, or Atlantis.
 Typical flow:
 On PR: Run terraform fmt, validate, plan (post plan as comment).
