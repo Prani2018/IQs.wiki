@@ -280,3 +280,5 @@ Sources include: Terraform Registry (public or private), Git repositories, S3 bu
 Public ones are in the Terraform Registry (e.g., community or verified modules).
 Private ones for organizations (e.g., in Terraform Cloud/Enterprise).
 Example: source = "terraform-aws-modules/vpc/aws" version = "~> 5.0".
+
+
